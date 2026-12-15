@@ -5,15 +5,14 @@ import MovieCard from './components/MovieCard.jsx'
 import { useDebounce } from 'react-use'
 import { getTrendingMovies, updateSearchCount } from './appwrite.js'
 
-const API_BASE_URL = 'https://api.themoviedb.org/3';
-
-const API_KEY = import.meta.env.VITE_TMDB_API_KEY;
+// vite.config.js forwards /api to TMDB and adds the key there, so it never reaches the browser.
+const API_BASE_URL = '/api';
 
 const API_OPTIONS = {
   method: 'GET',
+  credentials: 'omit',
   headers: {
-    accept: 'application/json',
-    Authorization: `Bearer ${API_KEY}`
+    accept: 'application/json'
   }
 }
 
@@ -71,7 +70,7 @@ const App = () => {
     try {
       const movies = await getTrendingMovies();
 
-      setTrendingMovies(movies);
+      setTrendingMovies(movies ?? []);
     } catch (error) {
       console.error(`Error fetching trending movies: ${error}`);
     }
